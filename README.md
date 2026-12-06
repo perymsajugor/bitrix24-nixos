@@ -17,11 +17,11 @@ Only `x86_64-linux` is supported — that's the only platform upstream ships.
 
 ```bash
 # Run without installing
-nix run github:user/bitrix24-flake
-nix run github:user/bitrix24-flake#bitrix24-ru
+nix run github:perymsajugor/bitrix24-nixos
+nix run github:perymsajugor/bitrix24-nixos#bitrix24-ru
 
 # Install into your profile
-nix profile install github:user/bitrix24-flake#bitrix24
+nix profile install github:perymsajugor/bitrix24-nixos#bitrix24
 
 # Build from a local checkout
 nix build .#bitrix24 && ./result/bin/bitrix24
@@ -37,7 +37,7 @@ The overlay exposes `pkgs.bitrix24` and `pkgs.bitrix24-ru` as if they were part 
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    bitrix24-flake.url = "github:user/bitrix24-flake";
+    bitrix24-flake.url = "github:perymsajugor/bitrix24-nixos";
   };
 
   outputs = { self, nixpkgs, bitrix24-flake, ... }: {
@@ -63,7 +63,7 @@ After this, `pkgs.bitrix24` is available in any NixOS module.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     home-manager.url = "github:nix-community/home-manager";
-    bitrix24-flake.url = "github:user/bitrix24-flake";
+    bitrix24-flake.url = "github:perymsajugor/bitrix24-nixos";
   };
 
   outputs = { self, nixpkgs, home-manager, bitrix24-flake, ... }: {
@@ -86,7 +86,7 @@ After this, `pkgs.bitrix24` is available in any NixOS module.
 ```bash
 nix shell --impure --expr '
   let
-    flake = builtins.getFlake "github:user/bitrix24-flake";
+    flake = builtins.getFlake "github:perymsajugor/bitrix24-nixos";
     pkgs = import <nixpkgs> {
       overlays = [ flake.overlays.default ];
       config.allowUnfree = true;
